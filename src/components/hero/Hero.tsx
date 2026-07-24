@@ -1,56 +1,99 @@
-import { useEffect, useState } from "react";
-import CustomButton from "../custom/customButton/CustomButton";
+import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import Chips from "../chips/Chips";
+import { experience } from "../../data/experience";
+import { skills } from "../../data/skills";
+import { fadeUpItem, staggerContainer } from "../../animations/variants";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import "./Hero.css";
 
+const START_YEAR = 2022;
+
 function Hero() {
-    const [reloadKey] = useState(Date.now());
+  const { t } = useTranslation();
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const currentRole = experience.find((entry) => !entry.endYear) ?? experience[0];
+  const yearsOfExperience = new Date().getFullYear() - START_YEAR;
 
-    console.log("Hero component rendered with key:", reloadKey);
-    useEffect(() => {
-        const heroElements = Array.from(document.querySelectorAll<HTMLElement>(".hero-element"));
-        if (!heroElements.length) return;
+  const container = prefersReducedMotion ? {} : staggerContainer(0.09);
+  const item = prefersReducedMotion ? {} : fadeUpItem;
 
-        heroElements.forEach(el => {
-            el.style.transition = "none";
-            el.style.transform = "translateY(80px)";
-            el.style.opacity = "0";
-        });
+  return (
+    <section id="hero" className="hero">
+      <div className="hero-decor" aria-hidden="true">
+        <span className="hero-glow" />
+        <span className="hero-codemark hero-codemark-1">&lt;/&gt;</span>
+        <span className="hero-codemark hero-codemark-2">{"{ }"}</span>
+        <span className="hero-codemark hero-codemark-3">
+          <svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M6 9l4 3-4 3" />
+            <path d="M13 15h5" />
+          </svg>
+        </span>
+      </div>
 
-        void document.body.offsetHeight;
-
-        let transitionDelay = 900;
-        heroElements.forEach(el => {
-            el.style.transition = `transform 0.6s ease ${transitionDelay}ms, opacity 0.6s ease ${transitionDelay}ms`;
-            requestAnimationFrame(() => {
-                el.style.transform = "translateY(0px)";
-                el.style.opacity = "1";
-            });
-            transitionDelay += 100;
-        });
-    }, []);
-
-
-    return (
-        <section className="hero" id="hero" key={reloadKey}>
-            <div style={{
-                width: "fit-content",
-                margin: "0 auto",
-            }}>
-                <p className="hero-little-title hero-element">Hi, my name is</p>
-                <h1 className="hero-my-name hero-element"><label className="green">Y</label>oussef <label className="green">B</label>achaoui</h1>
-                <p className="hero-element hero-paragraph" style={{
-                    maxWidth: "43rem"
-                }}>I'm a young Front-End Developer based in Milan, Italy.
-                    With 3 years of experience, I specialize in building dynamic and responsive web interfaces using technologies like React, Next.js, Tailwind CSS, and Svelte. I've worked with small startups, mid-sized businesses, and large corporations — adapting to different team structures, workflows, and project needs. I focus on clean, maintainable code and modern development practices to deliver scalable and performant applications.</p>
-                <div className="hero-element">
-                    <a href='#contact' >
-                        <CustomButton text={"Contact Me"} />
-                    </a>
-
-                </div>
+      <motion.div
+        className="hero-grid"
+        initial="hidden"
+        animate="visible"
+        variants={container}
+      >
+        <div className="hero-main">
+          <motion.p className="hero-eyebrow" variants={item}>
+            {t("hero.eyebrow")}
+          </motion.p>
+          <motion.h1 className="hero-title" variants={item}>
+            {t("hero.titleLine1")}
+            <br />
+            {t("hero.titleLine2Before")}{" "}
+            <span className="hero-accent">{t("hero.titleAccent")}</span>.
+          </motion.h1>
+          <motion.p className="hero-lead" variants={item}>
+            {t("hero.lead")}
+          </motion.p>
+          <motion.div className="hero-cta-row" variants={item}>
+            <a href="#contact" className="btn-primary">
+              {t("hero.ctaPrimary")}
+            </a>
+            <a href="#experience" className="btn-secondary">
+              {t("hero.ctaSecondary")} <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </motion.div>
+          <motion.div className="hero-stat-row" variants={item}>
+            <div className="hero-stat">
+              <b>{String(yearsOfExperience).padStart(2, "0")}</b>
+              <span>{t("hero.statYears")}</span>
             </div>
-        </section>
-    )
+            <div className="hero-stat">
+              <b>{String(experience.length).padStart(2, "0")}</b>
+              <span>{t("hero.statCompanies")}</span>
+            </div>
+            <div className="hero-stat">
+              <b>{skills.length}+</b>
+              <span>{t("hero.statTech")}</span>
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div className="hero-card" variants={item}>
+          <div className="hero-card-top">
+            <div className="hero-avatar">YB</div>
+            <div>
+              <span className="hero-card-name">{t("hero.cardName")}</span>
+              <span className="hero-card-role">{t("hero.cardRole")}</span>
+            </div>
+          </div>
+          <div className="hero-status">
+            <i />
+            {t("hero.statusCurrent")} — {currentRole.company}
+          </div>
+          <Chips chips={currentRole.chips} />
+        </motion.div>
+      </motion.div>
+    </section>
+  );
 }
 
 export default Hero;
