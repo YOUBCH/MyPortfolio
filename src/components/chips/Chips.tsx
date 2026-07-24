@@ -7,8 +7,8 @@ export interface ChipsProps {
 function Chips({ chips }: ChipsProps) {
   return (
     <div className="chip-row">
-      {chips.map((chip) => (
-        <span key={chip} className="chip">
+      {chips.map((chip, index) => (
+        <span key={`${chip}-${index}`} className="chip">
           {chip}
         </span>
       ))}

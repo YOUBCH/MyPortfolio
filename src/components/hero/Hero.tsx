@@ -8,6 +8,9 @@ import { fadeUpItem, staggerContainer } from "../../animations/variants";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import "./Hero.css";
 
+// Professional React/TypeScript experience is counted from 2022 (Accenture);
+// the earlier 2021 role uses a different stack and is intentionally excluded
+// from the "Years" stat. Keep the lead copy ("4 years" / "4 anni") in sync.
 const START_YEAR = 2022;
 
 function Hero() {
