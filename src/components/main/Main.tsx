@@ -3,16 +3,16 @@ import Experience from "../experience/Experience";
 import Footer from "../footer/Footer";
 import Header from "../header/Header";
 import Hero from "../hero/Hero";
-import Socials from "../socials/Socials";
+import Skills from "../skills/Skills";
 import "./Main.css";
 
 function Main() {
     return (
         <div id="main">
             <Header />
-            <Socials />
             <Hero />
             <Experience />
+            <Skills />
             <Contact />
             <Footer />
         </div>
