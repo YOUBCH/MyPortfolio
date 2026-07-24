@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-This is Youssef Bachaoui's personal portfolio website: a single-page React + TypeScript app bootstrapped with Create React App (`react-scripts`). It is deployed to GitHub Pages at https://www.youssefbachaoui.com/. The site is bilingual (English/Italian) and features a "dark tech glassmorphism" visual style with a Three.js hero scene, framer-motion animations, and a dedicated Skills section.
+This is Youssef Bachaoui's personal portfolio website: a single-page React + TypeScript app bootstrapped with Create React App (`react-scripts`). It is deployed to GitHub Pages at https://www.youssefbachaoui.com/. The site is bilingual (English/Italian) and features a light, glassy visual style (frosted sticky header, soft shadows, a subtle dotted-grid canvas and a deep-red accent), framer-motion animations, and dedicated Experience and Skills sections.
 
 ## Commands
 
@@ -18,9 +18,8 @@ There is no separate lint command; ESLint runs as part of `react-scripts start`/
 ### Toolchain version pinning (read before touching dependencies)
 
 `package.json` pins several versions deliberately to keep `react-scripts@5.0.1` (unmaintained since 2022) working with modern packages:
-- `typescript@^5.9.3`, forced via an `overrides` entry — `react-scripts`' own peer metadata only allows TS `^3.2.1 || ^4`, but `three`'s type declarations require TS5 parser syntax. The `overrides` field is what lets `npm install` succeed without `--legacy-peer-deps`.
-- `@types/react`/`@types/react-dom` are pinned to `^18.x` to match `react@^18.2.0` (not the React 19 types that come installed by default) — a mismatch here breaks `react-redux`-style peer resolution and TSX prop typing.
-- `@react-three/fiber`/`@react-three/drei` are pinned to their `8.x`/`9.x` lines respectively — the current `9.x`/`10.x` majors of these packages require React 19.
+- `typescript@^5.9.3`, forced via an `overrides` entry — `react-scripts`' own peer metadata only allows TS `^3.2.1 || ^4`, but the codebase and its dependencies' type declarations rely on TS5 syntax. The `overrides` field is what lets `npm install` succeed without `--legacy-peer-deps`.
+- `@types/react`/`@types/react-dom` are pinned to `^18.x` to match `react@^18.2.0` (not the React 19 types that come installed by default) — a mismatch here breaks peer resolution and TSX prop typing.
 - `react-i18next@^14` / `i18next@^23` are intentionally NOT the latest majors — later versions declare a `typescript: "^5"` (react-i18next 15+) or similarly newer peer floor that reintroduces resolution friction; the 14.x/23.x lines have no such constraint and work fine here.
 
 If `npm install` ever fails with an `ERESOLVE` peer-dependency conflict after bumping a dependency, check whether it's fighting one of the above constraints before reaching for `--legacy-peer-deps`.
@@ -29,7 +28,7 @@ If `npm install` ever fails with an `ERESOLVE` peer-dependency conflict after bu
 
 - Entry point: `src/index.tsx` imports `./i18n/i18n` (side-effect init) before mounting `<App />` (wrapped in `React.StrictMode`) into `#root`.
 - `App.tsx` renders a single `Main` component — there is no router; this is a single scrolling page, not a multi-route app. `react-redux`/`redux`/`react-router-dom` were removed as unused dependencies during the 2026 redesign — don't re-add them without a real routing/global-state need.
-- `components/main/Main.tsx` composes the page top-to-bottom as fixed sections in this order: `Header`, `Socials`, `Hero`, `Skills`, `Experience`, `Contact`, `Footer`. Sections are anchor-linked (`#hero`, `#skills`, `#experience`, etc.) rather than routed; `Header.tsx`'s nav links must stay in sync with section `id`s.
+- `components/main/Main.tsx` composes the page top-to-bottom in this order: `Header`, `Hero`, `Experience`, `Skills`, `Contact`, `Footer`. Sections are anchor-linked (`#hero`, `#experience`, `#skills`, `#contact`) rather than routed; `Header.tsx`'s nav links must stay in sync with section `id`s.
 - Each component lives in its own folder under `src/components/<name>/` with a co-located `.tsx` and `.css` file (e.g. `components/header/Header.tsx` + `Header.css`). Follow this pairing when adding new components. Components are plain typed function components (`function Foo(props: FooProps)`), not `React.FC`.
 
 ### Content/data layer
@@ -43,16 +42,13 @@ If `npm install` ever fails with an `ERESOLVE` peer-dependency conflict after bu
 - Default language is browser-detected (Italian if the browser reports it, English otherwise), overridable via the `LanguageSwitcher` component (`src/components/language-switcher/`), with the manual choice persisted in `localStorage` and always winning on later visits.
 - `document.documentElement.lang` is kept in sync with the active language via an `i18next` `languageChanged` listener in `i18n.ts` — don't hardcode `lang` in `public/index.html` beyond the initial default.
 - When adding user-facing copy anywhere in `src/components/`, add the key to **both** locale JSON files, not just one.
+- For labels in a fixed horizontal layout where a length difference between EN/IT would reflow neighbours on language switch (the header nav/CV button "flicker"), render them through `src/components/swap-text/SwapText.tsx` instead of a bare `t()`. It stacks every language in one CSS grid cell (`inline-grid`, `grid-area: stack`) so the box is always sized to the widest language — zero layout shift — and crossfades opacity between them. Reduced motion is handled by the global transition-duration override, so the swap just becomes instant.
 
 ### Animation
 
-- `framer-motion` drives all entrance/interaction animation; there is no more direct DOM manipulation (`querySelector` + inline `style` mutation) anywhere in `src/components/` — that pattern was fully removed from `Header.tsx`, `Hero.tsx`, `Socials.tsx`, and `Experience.tsx` during the 2026 redesign. Keep new animated UI declarative (`motion.*` + `variants`), not imperative.
+- `framer-motion` drives all entrance/interaction animation; there is no direct DOM manipulation (`querySelector` + inline `style` mutation) anywhere in `src/components/` — that imperative pattern was fully removed during the 2026 redesign. Keep new animated UI declarative (`motion.*` + `variants`), not imperative.
 - Shared variants live in `src/animations/variants.ts` (`fadeUpItem`, `dropInItem`, `staggerContainer()`) — reuse these instead of redefining ad-hoc fade/stagger objects per component.
-- `src/hooks/usePrefersReducedMotion.ts` and `src/hooks/useMediaQuery.ts` are the hooks to check before mounting anything animation- or viewport-heavy (see `Hero.tsx`'s use of both to decide whether to mount the 3D scene at all).
-
-### Hero 3D scene
-
-- `src/components/hero/HeroScene.tsx` is a `@react-three/fiber` scene (WebGL, not the experimental WebGPURenderer — needed for universal browser support) rendering a rotating wireframe icosahedron + sparkle field. It's lazy-loaded (`React.lazy` + `Suspense`) from `Hero.tsx` so the `three` chunk doesn't block first paint, and is skipped entirely (not even lazy-imported) when `prefersReducedMotion` is true or the viewport is ≤768px — see the `shouldRenderScene` check in `Hero.tsx`.
+- `src/hooks/usePrefersReducedMotion.ts` is the hook every animated component checks to collapse its entrance/interaction motion (see `Hero.tsx`, `Skills.tsx`, `Experience.tsx`, `Contact.tsx`, `Header.tsx`). `src/hooks/useMediaQuery.ts` is a generic viewport hook kept available for viewport-conditional rendering; it is currently unused, so wire it in rather than reinventing a `matchMedia` listener.
 
 ### Testing changes manually
 
