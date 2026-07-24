@@ -37,8 +37,5 @@ const simpleIcons: Record<string, IconComponent> = {
 };
 
 export function getSkillIcon(entry: SkillEntry): IconComponent | undefined {
-  if (entry.iconSource === "simple-icons") {
-    return simpleIcons[entry.iconName];
-  }
-  return undefined;
+  return simpleIcons[entry.iconName];
 }
