@@ -1,33 +1,19 @@
-import React from 'react';
-import './Chips.css';
-
-export interface ChipProps {
-  label: string;
-  color?: string;
-}
+import "./Chips.css";
 
 export interface ChipsProps {
-  chips: ChipProps[];
+  chips: string[];
 }
 
-export const Chips: React.FC<ChipsProps> = ({ chips }) => {
+function Chips({ chips }: ChipsProps) {
   return (
-    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-      {chips.map((chip, idx) => (
-        <span
-          key={idx}
-          className='chip'
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            borderRadius: '16px',
-            padding: '4px 12px',
-            fontSize: '14px',
-          }}
-        >
-          {chip.label}
+    <div className="chip-row">
+      {chips.map((chip) => (
+        <span key={chip} className="chip">
+          {chip}
         </span>
       ))}
     </div>
   );
-};
+}
+
+export default Chips;
