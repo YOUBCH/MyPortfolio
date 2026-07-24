@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import LanguageSwitcher from "../language-switcher/LanguageSwitcher";
 import SwapText from "../swap-text/SwapText";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import "./Header.css";
 
 const NAV_LINKS = [
@@ -18,6 +19,7 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const isMobile = useMediaQuery("(max-width: 768px)");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -25,6 +27,12 @@ function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Collapse the mobile menu if the viewport grows past the breakpoint,
+  // so it can't stay "open" behind the desktop layout.
+  useEffect(() => {
+    if (!isMobile) setMenuOpen(false);
+  }, [isMobile]);
 
   return (
     <motion.header
