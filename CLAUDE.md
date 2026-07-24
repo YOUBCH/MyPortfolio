@@ -34,7 +34,7 @@ If `npm install` ever fails with an `ERESOLVE` peer-dependency conflict after bu
 ### Content/data layer
 
 - `src/data/experience.ts` and `src/data/skills.ts` hold typed content arrays (`ExperienceEntry[]`, `SkillEntry[]`) — no hardcoded job history or skill copy in JSX. Both intentionally omit long-form copy fields (`description`/`blurb`): those are looked up from i18n at render time via `t(\`experience.${entry.id}.description\`)` / `t(\`skills.${entry.id}.blurb\`)`, so the same entry drives both languages.
-- `src/data/skillIcons.tsx` resolves a `SkillEntry`'s `iconSource`/`iconName` strings to an actual icon component, pulling from `lucide-react` (generic icons) or `react-icons/si` (Simple Icons brand logos). **Always import icons by explicit named import here** (`import { SiReact } from "react-icons/si"`) — never `import * as SimpleIcons from "react-icons/si"`, which bundles the entire icon library (thousands of SVGs) into the main chunk and previously blew the bundle from ~150kB to ~2.3MB gzip.
+- `src/data/skillIcons.tsx` maps a `SkillEntry`'s `iconName` to an actual icon component from `react-icons/si` (Simple Icons brand logos), via a lookup table; `getSkillIcon` returns `undefined` for an unknown name and `Skills.tsx` renders no icon in that case. **Always import icons by explicit named import here** (`import { SiReact } from "react-icons/si"`) — never `import * as SimpleIcons from "react-icons/si"`, which bundles the entire icon library (thousands of SVGs) into the main chunk and previously blew the bundle from ~150kB to ~2.3MB gzip.
 
 ### Internationalization
 
@@ -48,7 +48,7 @@ If `npm install` ever fails with an `ERESOLVE` peer-dependency conflict after bu
 
 - `framer-motion` drives all entrance/interaction animation; there is no direct DOM manipulation (`querySelector` + inline `style` mutation) anywhere in `src/components/` — that imperative pattern was fully removed during the 2026 redesign. Keep new animated UI declarative (`motion.*` + `variants`), not imperative.
 - Shared variants live in `src/animations/variants.ts` (`fadeUpItem`, `dropInItem`, `staggerContainer()`) — reuse these instead of redefining ad-hoc fade/stagger objects per component.
-- `src/hooks/usePrefersReducedMotion.ts` is the hook every animated component checks to collapse its entrance/interaction motion (see `Hero.tsx`, `Skills.tsx`, `Experience.tsx`, `Contact.tsx`, `Header.tsx`). `src/hooks/useMediaQuery.ts` is a generic viewport hook kept available for viewport-conditional rendering; it is currently unused, so wire it in rather than reinventing a `matchMedia` listener.
+- `src/hooks/usePrefersReducedMotion.ts` is the hook every animated component checks to collapse its entrance/interaction motion (see `Hero.tsx`, `Skills.tsx`, `Experience.tsx`, `Contact.tsx`, `Header.tsx`). `src/hooks/useMediaQuery.ts` is a generic viewport hook (used in `Header.tsx` to collapse the mobile menu once the viewport grows past the breakpoint) — reuse it for viewport-conditional logic rather than reinventing a `matchMedia` listener.
 
 ### Testing changes manually
 
