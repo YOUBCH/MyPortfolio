@@ -1,38 +1,29 @@
-#contact{
-    text-align: center;
+.contact-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-#contact p{
-    font-size: 1.1rem;
+.contact-body {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-relaxed);
+  color: var(--slate);
+  max-width: 46ch;
+  margin-bottom: var(--sp-6);
 }
 
-.contact-btn {
-    width: fit-content;
+.contact-cta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-#contact .contact-title{
-    font-size: 3rem;
-}
-
-.contact-btn .CustomButton{
-    padding: 15px 40px;
-}
-
-@media (max-width: 768px) {
-
-    #contact .contact-title {
-        font-size: 2rem;
-    }
-
-    #contact p {
-        font-size: 0.9rem;
-    }
-
-    .contact-btn {
-        width: fit-content;
-    }
-
-    .contact-btn .CustomButton {
-        padding: 13px 30px;
-    }
+.contact-or {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--slate-2);
+  text-transform: uppercase;
 }

@@ -1,0 +1,76 @@
+{
+  "header": {
+    "navExperience": "Esperienza",
+    "navSkills": "Competenze",
+    "navContact": "Contatti",
+    "resume": "CV",
+    "menuOpen": "Apri il menu",
+    "menuClose": "Chiudi il menu"
+  },
+  "hero": {
+    "eyebrow": "Front-End Developer — Milano, IT",
+    "titleLine1": "Interfacce solide,",
+    "titleLine2Before": "pensate per",
+    "titleAccent": "scalare",
+    "lead": "4 anni a costruire prodotti React & TypeScript in team enterprise, da Accenture a realtà più piccole.",
+    "ctaPrimary": "Contattami",
+    "ctaSecondary": "Vedi la mia esperienza",
+    "statYears": "Anni",
+    "statCompanies": "Aziende",
+    "statTech": "Tecnologie",
+    "statusCurrent": "In corso",
+    "cardName": "Youssef Bachaoui",
+    "cardRole": "Front-End Developer"
+  },
+  "experience": {
+    "sectionTitle": "Esperienza",
+    "present": "Oggi",
+    "visitAria": "Visita {{company}}",
+    "accenture": {
+      "description": "Sviluppo front-end in un'architettura a micro-frontend — React, TypeScript e Svelte su diverse applicazioni in produzione, tra cui un gestionale costruito interamente in Svelte. Contribuisco a una libreria UI condivisa (Lit + Storybook) usata da più team, affianco gli sviluppatori junior e lavoro a stretto contatto con design e backend in un contesto Agile."
+    },
+    "object-method": {
+      "description": "Applicazioni web con React, Redux e JavaScript su backend Java/MySQL — API REST, modelli dati relazionali e UI orientata alla coerenza e alla facilità d'uso."
+    },
+    "sognando-casa": {
+      "description": "Sviluppo di un sito e di un tool di email-building, con un editor di contenuti flessibile e drag-and-drop. Integrazione di API REST per sincronizzare front-end e back-end."
+    }
+  },
+  "skills": {
+    "sectionTitle": "Competenze",
+    "categoryLanguage": "Linguaggi",
+    "categoryFramework": "Framework e Librerie",
+    "categoryStyling": "Styling",
+    "categoryTool": "Strumenti",
+    "javascript": { "name": "JavaScript", "blurb": "Linguaggio base per app web interattive" },
+    "typescript": { "name": "TypeScript", "blurb": "JavaScript tipizzato per codebase più solide" },
+    "java": { "name": "Java", "blurb": "Logica backend e API REST" },
+    "php": { "name": "PHP", "blurb": "Scripting lato server per app web" },
+    "react": { "name": "React", "blurb": "Libreria principale per costruire UI" },
+    "nextjs": { "name": "Next.js", "blurb": "Framework React per app in produzione" },
+    "svelte": { "name": "Svelte", "blurb": "Framework compilato per UI leggere e veloci" },
+    "redux": { "name": "Redux", "blurb": "Gestione dello stato predicibile" },
+    "lit": { "name": "Lit", "blurb": "Web component leggeri" },
+    "jquery": { "name": "jQuery", "blurb": "Manipolazione del DOM su progetti legacy" },
+    "tailwindcss": { "name": "Tailwind CSS", "blurb": "Styling utility-first" },
+    "git": { "name": "Git", "blurb": "Versionamento del codice, tutti i giorni" },
+    "mysql": { "name": "MySQL", "blurb": "Database relazionali" },
+    "storybook": { "name": "Storybook", "blurb": "Documentazione dei componenti UI" }
+  },
+  "contact": {
+    "title": "Scriviamoci",
+    "body": "Hai una domanda, un'opportunità o vuoi solo salutare? Ti risponderò appena possibile.",
+    "ctaEmail": "Scrivi una email",
+    "ctaLinkedin": "Trovami su LinkedIn",
+    "or": "oppure"
+  },
+  "footer": {
+    "copyright": "© {{year}} Youssef Bachaoui",
+    "vat": "P.IVA: 14383650968 (Italia)",
+    "credit": "Progettato e sviluppato da Youssef Bachaoui",
+    "linkedinAria": "Profilo LinkedIn",
+    "githubAria": "Profilo GitHub",
+    "instagramAria": "Profilo Instagram",
+    "emailAria": "Scrivi una email"
+  }
+}

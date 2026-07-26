@@ -1,92 +1,116 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import LanguageSwitcher from "../language-switcher/LanguageSwitcher";
+import SwapText from "../swap-text/SwapText";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import "./Header.css";
+
+const NAV_LINKS = [
+  { href: "#experience", key: "navExperience" },
+  { href: "#skills", key: "navSkills" },
+  { href: "#contact", key: "navContact" },
+] as const;
+
 function Header() {
+  const { t } = useTranslation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const isMobile = useMediaQuery("(max-width: 768px)");
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    useEffect(() => {
-        const navElements = Array.from(document.querySelectorAll<HTMLElement>(".nav-element"));
-        let transitionDelay = 0;
-        navElements.forEach(el => {
-            el.style.transition = "none";
-            el.style.top = "-50px";
-        });
+  // Collapse the mobile menu if the viewport grows past the breakpoint,
+  // so it can't stay "open" behind the desktop layout.
+  useEffect(() => {
+    if (!isMobile) setMenuOpen(false);
+  }, [isMobile]);
 
-        void document.body.offsetHeight;
+  return (
+    <motion.header
+      className="header"
+      data-scrolled={scrolled}
+      initial={prefersReducedMotion ? false : { y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
+      <div className="header-bar">
+        <a href="#hero" className="header-mark" onClick={() => setMenuOpen(false)}>
+          YB
+        </a>
 
-        navElements.forEach(el => {
-            el.style.transition = `top 0.5s ease ${transitionDelay}ms`;
-            requestAnimationFrame(() => {
-                el.style.top = "0px";
-            });
-            transitionDelay += 100;
-        });
+        <nav className="header-nav" aria-label="Primary">
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} href={link.href} className="header-nav-link">
+              <SwapText tKey={`header.${link.key}`} />
+            </a>
+          ))}
+        </nav>
 
-        const hamburger = document.querySelector(".hamburger-lines") as HTMLElement;
-        const logo = document.querySelector(".header-container") as HTMLElement;
-
-        if (hamburger) {
-            hamburger.style.transition = "transform 0.5s ease";
-            hamburger.style.transform = "translateY(-50px)";
-        }
-        if (logo) {
-            logo.style.transition = "transform 0.5s ease";
-            logo.style.transform = "translateY(-50px)";
-        }
-
-        void document.body.offsetHeight;
-
-        if (hamburger) requestAnimationFrame(() => { hamburger.style.transform = "translateY(0px)"; });
-        if (logo) requestAnimationFrame(() => { logo.style.transform = "translateY(0px)"; });
-
-        document.querySelectorAll(".nav-link").forEach(item => {
-            item.addEventListener('click', (e) => {
-                e.stopImmediatePropagation();
-                const checkbox = document.querySelector('#check-menu') as HTMLInputElement;
-                if (checkbox) checkbox.checked = false;
-                changeMenuVisibility();
-            });
-        });
-
-    }, []);
-
-    const changeMenuVisibility = () => {
-        const checkbox = document.querySelector('#check-menu') as HTMLInputElement;
-        const menu = document.querySelector('.navbar-container')
-        if (checkbox.checked) {
-            menu?.classList.add('visible')
-        } else {
-            menu?.classList.remove('visible')
-        }
-    }
-
-    return (
-        <div className="header-container">
-            <div className="logo-container">
-                <a href="#hero"><label className="logo-label">YB</label></a>
-            </div>
-            <div className="header">
-                <div className="hamburger-lines">
-                    <div className="navbar-container">
-                        <ol className="navbar">
-                            <li className="nav-link nav-element"><a href="#experience" >My experience</a></li>
-                            <li className="nav-link nav-element"><a href="/Youssef_Bachaoui_CV_English.pdf" target="_blank">My resume</a></li>
-                        </ol>
-                        <span className="header-subtitle">SAY HELLO</span>
-                        <ol className="navbar">
-                            <li className="nav-link nav-element"><a href="mailto:bachaouiyoussef02@gmail.com">bachaouiyoussef02@gmail.com</a></li>
-                            <li className="nav-link nav-element"><a href="https://www.instagram.com/youssef.bachaoui.dev/#" target="_blank">Instagram</a></li>
-                            <li className="nav-link nav-element"><a href="https://www.linkedin.com/in/youssef-bachaoui-926a061a1/" target="_blank">Linkedin</a></li>
-                        </ol>
-                    </div>
-                    <input className="checkbox" type="checkbox" id="check-menu" onChange={changeMenuVisibility} />
-
-                    <span className="line line1"></span>
-                    <span className="line line2"></span>
-                    <span className="line line3"></span>
-                </div>
-            </div>
+        <div className="header-actions">
+          <LanguageSwitcher />
+          <a
+            href="/Youssef_Bachaoui_CV_English.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="header-resume"
+          >
+            <SwapText tKey="header.resume" />
+          </a>
+          <button
+            type="button"
+            className="header-menu-btn"
+            aria-label={menuOpen ? t("header.menuClose") : t("header.menuOpen")}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
-    )
+      </div>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            className="header-mobile-nav"
+            aria-label="Mobile"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="header-mobile-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                <SwapText tKey={`header.${link.key}`} />
+              </a>
+            ))}
+            <a
+              href="/Youssef_Bachaoui_CV_English.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="header-mobile-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              <SwapText tKey="header.resume" />
+            </a>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </motion.header>
+  );
 }
 
 export default Header;

@@ -1,62 +1,83 @@
-.card-container {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
+.work-item {
+  position: relative;
+  padding-left: var(--sp-6);
+  padding-bottom: var(--sp-6);
+}
+
+.work-item:last-child {
+  padding-bottom: 0;
+}
+
+.work-marker {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1.5px solid var(--slate-2);
+}
+
+.work-item.active .work-marker {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(122, 36, 54, 0.18);
+}
+
+.work-card {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-tile);
+  padding: var(--sp-5);
+}
+
+.work-card-head {
+  display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  width: 100%;
-  padding: 1rem;
-  box-sizing: border-box;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  gap: 1rem;
-  cursor: pointer;
-  transition: .3s ease;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
 }
 
 .work-title {
-  width: fit-content;
-  position: relative;
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: var(--lh-snug);
 }
 
-.work-title::after {
-  content: "";
+.work-company {
+  font-weight: 500;
+  color: var(--slate);
+}
+
+.work-date {
   display: block;
-  background-color: var(--white);
-  height: 0.125rem;
-  width: 100%;
-  position: absolute;
-  bottom: -0.0125rem;
-  left: 0;
-  margin: auto;
-  transition: all .2s ease;
-  z-index: -1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--slate-2);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
 }
 
-.card-container:hover {
-  background: rgba(255, 255, 255, 0.18)
+.work-link {
+  flex-shrink: 0;
+  color: var(--slate-2);
+  padding: 4px;
+  transition: color 0.2s ease;
 }
 
-.card-container:hover .work-title {
-  color: var(--green);
-}
-
-
-.card-container:hover .work-title::after {
-  background-color: var(--green);
-}
-
-.date-container {
-  font-size: 1rem;
-  color: #b9ceff;
+.work-link:hover,
+.work-link:focus-visible {
+  color: var(--accent);
 }
 
 .work-description {
-  margin-top: 1rem;
-  font-size: 1rem;
-}
-
-@media screen and (max-width: 768px) {
-  .card-container {
-    grid-template-columns: 1fr;
-  }
-  
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--slate);
+  max-width: 65ch;
+  margin-bottom: var(--sp-4);
 }

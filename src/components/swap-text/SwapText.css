@@ -1,0 +1,26 @@
+.swap-text {
+  display: inline-grid;
+  grid-template-areas: "stack";
+  justify-items: center;
+  vertical-align: baseline;
+}
+
+.swap-text-layer {
+  grid-area: stack;
+  white-space: nowrap;
+  text-align: center;
+  transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+}
+
+.swap-text-layer[data-active="false"] {
+  opacity: 0;
+  transform: translateY(-2px);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.swap-text-layer[data-active="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}

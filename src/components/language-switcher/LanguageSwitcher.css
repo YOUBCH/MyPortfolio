@@ -1,0 +1,35 @@
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+
+.lang-switcher-btn {
+  border: none;
+  background: transparent;
+  color: var(--slate-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-switcher-btn:hover {
+  color: var(--ink);
+}
+
+.lang-switcher-btn.active {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.lang-switcher-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
